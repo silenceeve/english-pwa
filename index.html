@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#FFE6EE" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="英语打卡" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="./styles.css" />
+  <title>英语打卡小甜心</title>
+</head>
+<body>
+  <div id="app" class="page festive-on">
+    <header class="topbar">
+      <div class="topbar-title">英语打卡小甜心</div>
+      <button id="toggleFestiveBtn" class="pill-btn" type="button">❄️ 节日氛围</button>
+    </header>
+
+    <div id="garland" class="garland" aria-hidden="true">
+      <span>🎄</span><span>✨</span><span>🎀</span><span>❄️</span><span>🎁</span><span>✨</span><span>🍓</span>
+    </div>
+
+    <main class="container">
+      <!-- 首页视图 -->
+      <section id="homeView">
+        <section class="card stats-card">
+          <div class="stats-head">
+            <div class="title-group">
+              <h2>学习统计</h2>
+              <span id="festiveBadge" class="festive-badge">节日限定</span>
+            </div>
+            <span id="filterHint" class="filter-hint">当前范围：全部</span>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-item">
+              <strong id="statDays">0</strong>
+              <span>累计天数</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <strong id="statTotal">0分钟</strong>
+              <span>累计总时长</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <strong id="statToday">0分钟</strong>
+              <span>今日时长</span>
+            </div>
+          </div>
+        </section>
+
+        <nav id="tabBar" class="tab-bar" aria-label="一级分类筛选"></nav>
+
+        <section id="timerBanner" class="card timer-banner hidden">
+          <div class="timer-left">
+            <span class="timer-dot">●</span>
+            <span id="timerClock" class="timer-clock">00:00:00</span>
+          </div>
+          <div class="timer-actions">
+            <button id="pauseTimerBtn" class="mini-btn ghost" type="button">暂停</button>
+            <button id="finishTimerBtn" class="mini-btn danger" type="button">结束</button>
+          </div>
+        </section>
+
+        <section class="action-row">
+          <button id="startTimerBtn" class="btn-primary" type="button">⏱ 开始计时</button>
+          <button id="openManualBtn" class="btn-secondary" type="button">＋ 添加记录</button>
+        </section>
+
+        <div class="section-head">
+          <h3>每日明细</h3>
+          <span>点击日期查看详情</span>
+        </div>
+
+        <div id="dailyList" class="daily-list"></div>
+
+        <footer class="backup-bar">
+          <button id="exportBtn" class="text-btn" type="button">导出备份 JSON</button>
+          <label class="text-btn">
+            导入备份
+            <input id="importInput" type="file" accept="application/json" hidden />
+          </label>
+        </footer>
+      </section>
+
+      <!-- 详情视图（同页切换，也支持 ?date=YYYY-MM-DD） -->
+      <section id="detailView" class="hidden">
+        <section class="card summary-card">
+          <div id="detailDate" class="detail-date"></div>
+          <div class="detail-meta">
+            <span id="detailCount">共 0 条记录</span>
+            <strong id="detailTotal" class="accent">合计 0分钟</strong>
+          </div>
+        </section>
+
+        <div id="detailList" class="record-list"></div>
+
+        <div class="bottom-actions">
+          <button id="copyBtn" class="btn-secondary" type="button">复制打卡文案</button>
+          <button id="backHomeBtn" class="btn-primary" type="button">返回首页</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 录入弹窗 -->
+  <div id="modalMask" class="modal-mask hidden">
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h3 id="modalTitle">🎀 手动添加记录</h3>
+        <button id="closeModalBtn" class="icon-btn" type="button" aria-label="关闭">✕</button>
+      </div>
+
+      <div class="field-label">1. 选择一级分类</div>
+      <div id="modalCatChips" class="chip-grid"></div>
+
+      <div id="subSection" class="hidden">
+        <div class="field-label">2. 选择二级分类（单选）</div>
+        <div id="modalSubChips" class="chip-grid"></div>
+      </div>
+
+      <div id="manualFields">
+        <div class="field-label">3. 选择日期</div>
+        <input id="modalDate" class="input-box" type="date" />
+
+        <div class="field-label">4. 学习时长（分钟）</div>
+        <input id="modalDuration" class="input-box" type="number" min="1" step="1" placeholder="例如 20" />
+      </div>
+
+      <div id="timerSummary" class="timer-summary hidden"></div>
+
+      <button id="saveRecordBtn" class="btn-primary modal-submit" type="button">确认保存</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
